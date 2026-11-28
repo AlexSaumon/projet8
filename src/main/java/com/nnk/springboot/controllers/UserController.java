@@ -4,13 +4,11 @@ import com.nnk.springboot.domain.User;
 import com.nnk.springboot.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
 
@@ -18,7 +16,14 @@ import jakarta.validation.Valid;
 public class UserController {
     @Autowired
     private UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
+    public UserController(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
     @RequestMapping("/user/list")
     public String home(Model model)
     {
@@ -32,15 +37,20 @@ public class UserController {
     }
 
     @PostMapping("/user/validate")
-    public String validate(@Valid User user, BindingResult result, Model model) {
-        if (!result.hasErrors()) {
-            BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-            user.setPassword(encoder.encode(user.getPassword()));
-            userRepository.save(user);
-            model.addAttribute("Users", userRepository.findAll());
-            return "redirect:/user/list";
+    public String validate(
+            @Valid @ModelAttribute("user") User user,
+            BindingResult result,
+            Model model) {
+
+        if (result.hasErrors()) {
+            return "user/add";
         }
-        return "user/add";
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        userRepository.save(user);
+
+        return "redirect:/user/list";
     }
 
     @GetMapping("/user/update/{id}")

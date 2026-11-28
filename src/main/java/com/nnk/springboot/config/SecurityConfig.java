@@ -1,4 +1,3 @@
-
 package com.nnk.springboot.config;
 
 import com.nnk.springboot.domain.User;
