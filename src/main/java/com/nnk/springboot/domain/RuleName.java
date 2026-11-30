@@ -1,6 +1,7 @@
 package com.nnk.springboot.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "RuleName")
@@ -9,7 +10,9 @@ public class RuleName {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotBlank(message = "Name est obligatoire")
     private String name;
+    @NotBlank(message = "Description est obligatoire")
     private String description;
     private String json;
     private String template;

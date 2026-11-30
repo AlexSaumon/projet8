@@ -1,6 +1,8 @@
 package com.nnk.springboot.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "Rating")
@@ -11,9 +13,13 @@ public class Rating {
     @Column(name = "Id")
     private Integer id;
 
+    @NotBlank(message = "moodysRating est obligatoire")
     private String moodysRating;
+    @NotBlank(message = "sandPRating est obligatoire")
     private String sandPRating;
+    @NotBlank(message = "fitchRating est obligatoire")
     private String fitchRating;
+    @NotNull(message = "orderNumber est obligatoire")
     private Integer orderNumber;
 
     public Rating(String moodysRating, String sandPRating, String fitchRating, int orderNumber) {

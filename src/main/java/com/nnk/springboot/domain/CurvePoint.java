@@ -6,6 +6,7 @@ import org.hibernate.validator.constraints.Length;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import java.sql.Timestamp;
 
 @Entity
@@ -15,9 +16,14 @@ public class CurvePoint {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotNull(message = "Curve ID est obligatoire")
+    @PositiveOrZero(message = "Curve ID doit être positif ou égal à zéro")
     private Integer curveId;
     private Timestamp asOfDate;
+    @NotNull(message = "Term est obligatoire")
+    @PositiveOrZero(message = "Term doit être positif ou égal à zéro")
     private Double term;
+    @NotNull(message = "Value est obligatoire")
     private Double value;
     private Timestamp creationDate;
 
