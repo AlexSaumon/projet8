@@ -16,14 +16,13 @@ public class CurvePoint {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @NotNull(message = "Curve ID est obligatoire")
-    @PositiveOrZero(message = "Curve ID doit être positif ou égal à zéro")
-    private Integer curveId;
+        private Integer curveId;
     private Timestamp asOfDate;
-    @NotNull(message = "Term est obligatoire")
-    @PositiveOrZero(message = "Term doit être positif ou égal à zéro")
+    @NotNull(message = "Term is mandatory")
+    @PositiveOrZero(message = "Term must be positive or equal to zero")
     private Double term;
-    @NotNull(message = "Value est obligatoire")
+    @NotNull(message = "Value is mandatory")
+    @PositiveOrZero(message = "Value must be positive or equal to zero")
     private Double value;
     private Timestamp creationDate;
 

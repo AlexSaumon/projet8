@@ -16,14 +16,14 @@ public class BidList {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer bidListId;
 
-    @NotBlank(message = "Account est obligatoire")
+    @NotBlank(message = "Account is mandatory")
     private String account;
 
-    @NotBlank(message = "Type est obligatoire")
+    @NotBlank(message = "Type is mandatory")
     private String type;
 
-    @NotNull(message = "Bid Quantity est obligatoire")
-    @PositiveOrZero(message = "Bid Quantity doit être positif ou égal à zéro")
+    @NotNull(message = "Bid Quantity is mandatory")
+    @PositiveOrZero(message = "Bid Quantity must be positive or equal to zero")
     private Double bidQuantity;
 
     private Double askQuantity;

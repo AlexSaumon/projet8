@@ -16,7 +16,7 @@ public class User {
     @NotBlank(message = "Password is mandatory")
     @Pattern(
             regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$",
-            message = "Le mot de passe doit contenir au moins 8 caractères, une majuscule, un chiffre et un symbole."
+            message = "Password must be 8 character long with an upper, a number and a symbol."
     )
     private String password;
     private String fullname;

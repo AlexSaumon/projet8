@@ -10,9 +10,9 @@ public class RuleName {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @NotBlank(message = "Name est obligatoire")
+    @NotBlank(message = "Name is mandatory")
     private String name;
-    @NotBlank(message = "Description est obligatoire")
+    @NotBlank(message = "Description is mandatory")
     private String description;
     private String json;
     private String template;

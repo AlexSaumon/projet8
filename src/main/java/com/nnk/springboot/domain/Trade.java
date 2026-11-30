@@ -14,17 +14,18 @@ public class Trade {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer tradeId;
-    @NotBlank(message = "Account est obligatoire")
+    @NotBlank(message = "Account is mandatory")
     private String account;
-    @NotBlank(message = "Type est obligatoire")
+    @NotBlank(message = "Type is mandatory")
     private String type;
-    @PositiveOrZero(message = "Buy Quantity doit être positif ou égal à zéro")
+    @NotNull(message = "Buy Quantity is mandatory")
+    @PositiveOrZero(message = "Buy Quantity must be positive or equal to zero")
     private Double buyQuantity;
-    @PositiveOrZero(message = "Sell Quantity doit être positif ou égal à zéro")
+    @PositiveOrZero(message = "Sell Quantity must be positive or equal to zero")
     private Double sellQuantity;
-    @PositiveOrZero(message = "Buy Price doit être positif ou égal à zéro")
+    @PositiveOrZero(message = "Buy Price must be positive or equal to zero")
     private Double buyPrice;
-    @PositiveOrZero(message = "Sell Price doit être positif ou égal à zéro")
+    @PositiveOrZero(message = "Sell Price must be positive or equal to zero")
     private Double sellPrice;
     private Timestamp tradeDate;
     private String security;

@@ -3,6 +3,7 @@ package com.nnk.springboot.domain;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name = "Rating")
@@ -13,13 +14,14 @@ public class Rating {
     @Column(name = "Id")
     private Integer id;
 
-    @NotBlank(message = "moodysRating est obligatoire")
+    @NotBlank(message = "moodysRating is mandatory")
     private String moodysRating;
-    @NotBlank(message = "sandPRating est obligatoire")
+    @NotBlank(message = "sandPRating is mandatory")
     private String sandPRating;
-    @NotBlank(message = "fitchRating est obligatoire")
+    @NotBlank(message = "fitchRating is mandatory")
     private String fitchRating;
-    @NotNull(message = "orderNumber est obligatoire")
+    @NotNull(message = "orderNumber is mandatory")
+    @PositiveOrZero(message = "Value must be positive or equal to zero")
     private Integer orderNumber;
 
     public Rating(String moodysRating, String sandPRating, String fitchRating, int orderNumber) {
